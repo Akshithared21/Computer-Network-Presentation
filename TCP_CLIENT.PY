@@ -1,26 +1,19 @@
-import socket
+import socket 
 
-# Create a TCP socket
-client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM) 
 
-# Server IP address and port number
-HOST = "127.0.0.1"
-PORT = 5000
+HOST = "127.0.0.1" 
 
-# Connect to DNS server
-client_socket.connect((HOST, PORT))
+PORT = 5020 
 
-# Get domain name from user
-domain = input("Enter domain name: ")
+client_socket.connect((HOST, PORT)) 
 
-# Send domain name to server
-client_socket.send(domain.encode())
+domain = input("Enter domain name: ") 
 
-# Receive IP address from server
-ip_address = client_socket.recv(1024).decode()
+client_socket.send(domain.encode()) 
 
-# Display IP address
-print("IP Address:", ip_address)
+ip_address = client_socket.recv(1024).decode() 
 
-# Close client connection
-client_socket.close()
+print("IP Address:", ip_address) 
+
+client_socket.close() 
